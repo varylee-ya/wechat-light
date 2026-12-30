@@ -1,0 +1,33 @@
+# 微信灯带提醒配置文件
+# 可通过程序内置设置窗口修改，也可手动编辑后重启/等待自动热加载
+
+[watch]
+processes = "Weixin.exe,WeChat.exe"
+wechat_path = 'C:\Program Files\Tencent\Weixin\Weixin.exe'
+auto_launch = true
+debounce_ms = 3000
+popup_detect = true
+new_effect_secs = 15
+auto_clear_secs = 300
+
+[alerts]
+serial_enabled = true
+tray_enabled = true
+
+[serial]
+port = "COM9"
+baud_rate = 115200
+reconnect_interval_secs = 5
+
+[led]
+count = 12
+effect_new = "rainbow_blink"
+effect_task = "rainbow"
+task_color = "255,0,0"
+new_color = "255,160,0"
+step_delay_ms = 60
+brightness = 70
+
+[ui]
+hide_window = true
+autostart = false

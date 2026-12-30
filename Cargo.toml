@@ -1,0 +1,39 @@
+[package]
+name = "wechat-light"
+version = "0.1.0"
+edition = "2021"
+description = "微信新消息提醒 → ESP32-C3 WS2812 灯带（单文件常驻小程序）"
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+# 关闭 libudev 特性：Windows 不需要，Linux 构建也无需额外系统库
+serialport = { version = "4", default-features = false }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.52", features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_UI_Shell",
+  "Win32_UI_Accessibility",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_HiDpi",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Registry",
+  "Win32_System_Environment",
+  "Win32_System_Threading",
+  "Win32_System_Console",
+  "Win32_System_SystemInformation",
+  "Win32_System_Diagnostics_ToolHelp",
+  "Win32_UI_Controls_Dialogs",
+] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
